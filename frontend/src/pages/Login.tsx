@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "../services/supabase";
 import { useAuth } from "../hooks/useAuth";
 import { HeartPulse, Loader2 } from "lucide-react";
+import brandIcon from "../assets/icon.png";
 
 export const Login: React.FC = () => {
   const navigate = useNavigate();
@@ -50,6 +51,7 @@ export const Login: React.FC = () => {
         } catch (err: any) {
           setError(err.message || "Mock login failed.");
           setLoading(false);
+          navigate("/");
         }
       }, 800); // Small delay to feel organic
       return;
@@ -109,8 +111,8 @@ export const Login: React.FC = () => {
   return (
     <div className="min-h-screen bg-clinical-alabaster flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <div className="flex justify-center items-center gap-2 text-clinical-blue text-4xl font-extrabold tracking-tight font-heading">
-          <HeartPulse className="h-10 w-10 text-clinical-blue animate-pulse" />
+        <div className="flex justify-center items-center gap-3 text-clinical-blue text-4xl font-extrabold tracking-tight font-heading">
+          <img src={brandIcon} className="h-11 w-11 object-contain" alt="Logo" />
           <span>HealthLens <span className="text-clinical-slate font-light">AI</span></span>
         </div>
         <h2 className="mt-6 text-center text-3xl font-heading font-semibold text-clinical-slate">

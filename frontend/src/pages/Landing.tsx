@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useAuth } from "../hooks/useAuth";
+import brandIcon from "../assets/icon.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -240,13 +241,13 @@ export const Landing: React.FC = () => {
   return (
     <div 
       ref={containerRef} 
-      className="min-h-screen bg-[#FDFBF7] text-[#1A1A1A] relative overflow-hidden font-sans flex flex-col justify-between"
+      className="min-h-screen bg-white text-[#1A1A1A] relative overflow-hidden font-sans flex flex-col justify-between"
       style={{
         backgroundImage: `
-          radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
-          radial-gradient(circle at 0% 100%, rgba(212, 175, 55, 0.03) 0%, transparent 30%),
-          radial-gradient(circle at 100% 100%, rgba(212, 175, 55, 0.03) 0%, transparent 30%),
-          radial-gradient(rgba(26, 26, 26, 0.025) 1px, transparent 0)
+          radial-gradient(circle at 50% 0%, rgba(0, 0, 0, 0.03) 0%, transparent 50%),
+          radial-gradient(circle at 0% 100%, rgba(0, 0, 0, 0.01) 0%, transparent 30%),
+          radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 0.01) 0%, transparent 30%),
+          radial-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 0)
         `,
         backgroundSize: "100% 100%, 100% 100%, 100% 100%, 24px 24px"
       }}
@@ -256,22 +257,23 @@ export const Landing: React.FC = () => {
         <filter id="noiseFilter">
           <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch" />
         </filter>
+        <filter id="blurFilter">
+          <feGaussianBlur stdDeviation="60" />
+        </filter>
         <rect width="100%" height="100%" filter="url(#noiseFilter)" />
       </svg>
 
       {/* Ambient background glow elements */}
       <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute top-[10%] left-[5%] w-[45vw] h-[45vw] rounded-full bg-radial from-[#D4AF37]/4 to-transparent blur-[100px] blob-1" />
-        <div className="absolute bottom-[25%] right-[5%] w-[40vw] h-[40vw] rounded-full bg-radial from-[#D4AF37]/3 to-transparent blur-[90px] blob-2" />
+        <div className="absolute top-[10%] left-[5%] w-[45vw] h-[45vw] rounded-full bg-radial from-black/[0.015] to-transparent blur-[100px] blob-1" />
+        <div className="absolute bottom-[25%] right-[5%] w-[40vw] h-[40vw] rounded-full bg-radial from-black/[0.012] to-transparent blur-[90px] blob-2" />
       </div>
 
       {/* Header / Navigation */}
       <header className="w-full max-w-[1300px] mx-auto px-6 py-6 md:py-8 flex justify-between items-center z-10 relative">
         {/* Logo */}
-        <div className="flex items-center gap-2.5 text-[#1A1A1A] font-heading font-semibold text-xl tracking-tight cursor-pointer nav-item" onClick={() => navigate("/")}>
-          <div className="bg-[#1A1A1A] text-[#FDFBF7] p-1.5 rounded-xl flex items-center justify-center">
-            <SolidHeartPulse className="h-3.5 w-3.5 text-[#FDFBF7]" />
-          </div>
+        <div className="flex items-center gap-2 text-[#1A1A1A] font-heading font-semibold text-xl tracking-tight cursor-pointer nav-item" onClick={() => navigate("/")}>
+          <img src={brandIcon} className="h-7 w-7 object-contain" alt="Logo" />
           <span className="font-heading font-bold text-lg tracking-tight">HealthLens</span>
         </div>
 
@@ -287,10 +289,10 @@ export const Landing: React.FC = () => {
         <div className="nav-item">
           <button 
             onClick={() => navigate("/login")}
-            className="px-5 py-2.5 bg-[#1A1A1A] hover:bg-black text-[#FDFBF7] rounded-full text-xs font-semibold tracking-wide flex items-center gap-1.5 transition-all duration-300 active:scale-[0.97] shadow-sm hover:shadow-md cursor-pointer"
+            className="px-5 py-2.5 bg-black hover:bg-neutral-800 text-white rounded-full text-xs font-semibold tracking-wide flex items-center gap-1.5 transition-all duration-300 active:scale-[0.97] shadow-sm hover:shadow-md cursor-pointer"
           >
             <span>Contact Us</span>
-            <SolidArrowUpRight className="h-3 w-3 text-[#FDFBF7]" />
+            <SolidArrowUpRight className="h-3 w-3 text-white" />
           </button>
         </div>
       </header>
@@ -316,10 +318,10 @@ export const Landing: React.FC = () => {
           <div className="hero-cta pt-4 flex justify-center">
             <button 
               onClick={handleCTAClick}
-              className="px-7 py-3.5 bg-[#1A1A1A] hover:bg-black text-[#FDFBF7] rounded-full text-sm font-medium tracking-wide flex items-center gap-2 transition-all duration-300 active:scale-[0.97] shadow-md hover:shadow-lg cursor-pointer group"
+              className="px-7 py-3.5 bg-black hover:bg-neutral-800 text-white rounded-full text-sm font-medium tracking-wide flex items-center gap-2 transition-all duration-300 active:scale-[0.97] shadow-md hover:shadow-lg cursor-pointer group"
             >
               <span>Get Started Today</span>
-              <SolidArrowUpRight className="h-3.5 w-3.5 text-[#FDFBF7]" />
+              <SolidArrowUpRight className="h-3.5 w-3.5 text-white" />
             </button>
           </div>
         </section>
@@ -331,7 +333,7 @@ export const Landing: React.FC = () => {
         >
           
           {/* Card 1: OCR Analysis */}
-          <div className="clinical-card group/card relative h-[480px] md:h-[530px] rounded-[2.2rem] overflow-hidden shadow-[0_15px_45px_rgba(0,0,0,0.03)] border border-[#EFECE6] bg-[#FFF] flex flex-col justify-end p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]">
+          <div className="clinical-card group/card relative h-[480px] md:h-[530px] rounded-[2.2rem] overflow-hidden shadow-[0_15px_45px_rgba(0,0,0,0.02)] border border-gray-200 bg-white flex flex-col justify-end p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,0,0,0.04)]">
             {/* Background Portrait */}
             <div className="absolute inset-0 z-0 overflow-hidden">
               <img 
@@ -345,7 +347,7 @@ export const Landing: React.FC = () => {
             {/* Top Label */}
             <div className="absolute top-7 left-7 z-10">
               <span className="text-xs font-semibold tracking-wider text-white/50 uppercase font-mono">Pillar 01</span>
-              <h3 className="text-2xl font-heading font-medium text-[#FDFBF7] mt-0.5">OCR Analysis</h3>
+              <h3 className="text-2xl font-heading font-medium text-white mt-0.5">OCR Analysis</h3>
             </div>
 
             {/* Translucent Bar Chart Overlay */}
@@ -353,7 +355,7 @@ export const Landing: React.FC = () => {
               <div className="glass-card-dark-overlay rounded-3xl p-5 border border-white/10 shadow-xl space-y-4">
                 <div className="flex justify-between items-center">
                   <span className="text-xs font-semibold text-white/90 font-sans tracking-wide font-medium">Report Parsing</span>
-                  <span className="text-[10px] font-bold text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/20 px-2 py-0.5 rounded-full font-mono">99.8% ACC</span>
+                  <span className="text-[10px] font-bold text-black bg-white/90 border border-white/20 px-2 py-0.5 rounded-full font-mono">99.8% ACC</span>
                 </div>
                 
                 {/* Bar Chart Graphics */}
@@ -371,7 +373,7 @@ export const Landing: React.FC = () => {
                       <span className="text-[9px] font-mono text-white/70 scale-90">{item.val}%</span>
                       <div className="w-2.5 h-14 bg-white/5 rounded-full overflow-hidden relative flex items-end">
                         <div 
-                          className="w-full bg-gradient-to-t from-[#D4AF37]/40 to-[#D4AF37] rounded-full"
+                          className="w-full bg-gradient-to-t from-white/40 to-white rounded-full"
                           style={{ height: `${item.val}%` }}
                         />
                       </div>
@@ -388,7 +390,7 @@ export const Landing: React.FC = () => {
           </div>
 
           {/* Card 2: Biomarkers */}
-          <div className="clinical-card group/card relative h-[480px] md:h-[530px] rounded-[2.2rem] overflow-hidden shadow-[0_15px_45px_rgba(0,0,0,0.03)] border border-[#EFECE6] bg-[#FFF] flex flex-col justify-end p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]">
+          <div className="clinical-card group/card relative h-[480px] md:h-[530px] rounded-[2.2rem] overflow-hidden shadow-[0_15px_45px_rgba(0,0,0,0.02)] border border-gray-200 bg-white flex flex-col justify-end p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,0,0,0.04)]">
             {/* Background Portrait */}
             <div className="absolute inset-0 z-0 overflow-hidden">
               <img 
@@ -402,7 +404,7 @@ export const Landing: React.FC = () => {
             {/* Top Label */}
             <div className="absolute top-7 left-7 z-10">
               <span className="text-xs font-semibold tracking-wider text-white/50 uppercase font-mono">Pillar 02</span>
-              <h3 className="text-2xl font-heading font-medium text-[#FDFBF7] mt-0.5">Biomarkers</h3>
+              <h3 className="text-2xl font-heading font-medium text-white mt-0.5">Biomarkers</h3>
             </div>
 
             {/* Translucent Biomarker Widget Overlay */}
@@ -415,7 +417,7 @@ export const Landing: React.FC = () => {
                   </div>
                   
                   <div className="flex flex-col items-end gap-1.5">
-                    <span className="text-[9px] font-bold tracking-wider uppercase bg-[#DC143C]/20 text-[#FF4D6D] border border-[#DC143C]/30 px-2.5 py-1 rounded-full font-mono">
+                    <span className="text-[9px] font-bold tracking-wider uppercase bg-red-500/20 text-red-400 border border-red-500/30 px-2.5 py-1 rounded-full font-mono">
                       Borderline Low
                     </span>
                     <p className="text-[10px] font-medium text-white/40 font-sans">Reference: 12.0 - 150.0</p>
@@ -438,7 +440,7 @@ export const Landing: React.FC = () => {
           </div>
 
           {/* Card 3: AI Chatbot */}
-          <div className="clinical-card group/card relative h-[480px] md:h-[530px] rounded-[2.2rem] overflow-hidden shadow-[0_15px_45px_rgba(0,0,0,0.03)] border border-[#EFECE6] bg-[#FFF] flex flex-col justify-end p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(212,175,55,0.06)]">
+          <div className="clinical-card group/card relative h-[480px] md:h-[530px] rounded-[2.2rem] overflow-hidden shadow-[0_15px_45px_rgba(0,0,0,0.02)] border border-gray-200 bg-white flex flex-col justify-end p-5 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,0,0,0.04)]">
             {/* Background Portrait */}
             <div className="absolute inset-0 z-0 overflow-hidden">
               <img 
@@ -452,7 +454,7 @@ export const Landing: React.FC = () => {
             {/* Top Label */}
             <div className="absolute top-7 left-7 z-10">
               <span className="text-xs font-semibold tracking-wider text-white/50 uppercase font-mono">Pillar 03</span>
-              <h3 className="text-2xl font-heading font-medium text-[#FDFBF7] mt-0.5">AI Chatbot</h3>
+              <h3 className="text-2xl font-heading font-medium text-white mt-0.5">AI Chatbot</h3>
             </div>
 
             {/* Translucent Line Chart Overlay */}
@@ -460,7 +462,7 @@ export const Landing: React.FC = () => {
               <div className="glass-card-dark-overlay rounded-3xl p-5 border border-white/10 shadow-xl space-y-4">
                 <div className="flex justify-between items-center">
                   <span className="text-xs font-semibold text-white/90 font-sans tracking-wide font-medium">Health Index Trends</span>
-                  <span className="text-[10px] font-bold text-[#4DFFC9] bg-[#4DFFC9]/15 border border-[#4DFFC9]/20 px-2 py-0.5 rounded-full font-mono">OPTIMAL</span>
+                  <span className="text-[10px] font-bold text-black bg-white/90 border border-white/20 px-2 py-0.5 rounded-full font-mono">OPTIMAL</span>
                 </div>
 
                 {/* SVG Line Chart */}
@@ -497,7 +499,7 @@ export const Landing: React.FC = () => {
                         cx={dot.x} 
                         cy={dot.y} 
                         r="1.8" 
-                        fill="#D4AF37" 
+                        fill="#000000" 
                         stroke="#FFFFFF" 
                         strokeWidth="0.8"
                       />
@@ -528,9 +530,9 @@ export const Landing: React.FC = () => {
         <section 
           id="workflow" 
           ref={workflowRef}
-          className="w-full max-w-[1100px] mx-auto px-6 py-16 md:py-24 border-t border-[#EFECE6] text-center"
+          className="w-full max-w-[1100px] mx-auto px-6 py-16 md:py-24 border-t border-gray-200 text-center"
         >
-          <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#D4AF37] font-mono block mb-3">Workflow</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-black font-mono block mb-3">Workflow</span>
           <h2 className="text-3xl md:text-4xl font-heading font-light text-[#1A1A1A] mb-12">
             How HealthLens Works
           </h2>
@@ -539,10 +541,10 @@ export const Landing: React.FC = () => {
             {/* Step 1 */}
             <div className="workflow-step space-y-4">
               <div className="flex items-center justify-between">
-                <div className="p-3 bg-[#1A1A1A] text-[#FDFBF7] rounded-xl flex items-center justify-center">
-                  <SolidUpload className="h-5 w-5 text-[#FDFBF7]" />
+                <div className="p-3 bg-black text-white rounded-xl flex items-center justify-center">
+                  <SolidUpload className="h-5 w-5 text-white" />
                 </div>
-                <span className="text-4xl font-heading text-[#EFECE6] font-semibold">01</span>
+                <span className="text-4xl font-heading text-gray-200 font-semibold">01</span>
               </div>
               <h4 className="text-lg font-semibold text-[#1A1A1A] pt-2">Upload Reports</h4>
               <p className="text-sm text-[#71797E] font-light leading-relaxed">
@@ -553,10 +555,10 @@ export const Landing: React.FC = () => {
             {/* Step 2 */}
             <div className="workflow-step space-y-4">
               <div className="flex items-center justify-between">
-                <div className="p-3 bg-[#1A1A1A] text-[#FDFBF7] rounded-xl flex items-center justify-center">
-                  <SolidCpu className="h-5 w-5 text-[#FDFBF7]" />
+                <div className="p-3 bg-black text-white rounded-xl flex items-center justify-center">
+                  <SolidCpu className="h-5 w-5 text-white" />
                 </div>
-                <span className="text-4xl font-heading text-[#EFECE6] font-semibold">02</span>
+                <span className="text-4xl font-heading text-gray-200 font-semibold">02</span>
               </div>
               <h4 className="text-lg font-semibold text-[#1A1A1A] pt-2">AI Extraction</h4>
               <p className="text-sm text-[#71797E] font-light leading-relaxed">
@@ -567,10 +569,10 @@ export const Landing: React.FC = () => {
             {/* Step 3 */}
             <div className="workflow-step space-y-4">
               <div className="flex items-center justify-between">
-                <div className="p-3 bg-[#1A1A1A] text-[#FDFBF7] rounded-xl flex items-center justify-center">
-                  <SolidTrend className="h-5 w-5 text-[#FDFBF7]" />
+                <div className="p-3 bg-black text-white rounded-xl flex items-center justify-center">
+                  <SolidTrend className="h-5 w-5 text-white" />
                 </div>
-                <span className="text-4xl font-heading text-[#EFECE6] font-semibold">03</span>
+                <span className="text-4xl font-heading text-gray-200 font-semibold">03</span>
               </div>
               <h4 className="text-lg font-semibold text-[#1A1A1A] pt-2">Analyze & Consult</h4>
               <p className="text-sm text-[#71797E] font-light leading-relaxed">
@@ -584,11 +586,11 @@ export const Landing: React.FC = () => {
         <section 
           id="features" 
           ref={featuresRef}
-          className="w-full bg-[#FAF7F1] border-t border-b border-[#EFECE6] py-16 md:py-24"
+          className="w-full bg-gray-50 border-t border-b border-gray-200 py-16 md:py-24"
         >
           <div className="max-w-[1100px] mx-auto px-6">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#D4AF37] font-mono block mb-3">Core Capabilities</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-black font-mono block mb-3">Core Capabilities</span>
               <h2 className="text-3xl md:text-4xl font-heading font-light text-[#1A1A1A]">
                 Intelligent Medical Translation
               </h2>
@@ -599,9 +601,9 @@ export const Landing: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {/* Feature 1 */}
-              <div className="feature-item p-6 bg-[#FFFDF9] border border-[#EFECE6] rounded-[1.8rem] space-y-3 shadow-xs hover:border-[#D4AF37]/40 transition-colors duration-300">
-                <div className="w-8 h-8 rounded-lg bg-[#1A1A1A] flex items-center justify-center">
-                  <SolidShield className="h-4 w-4 text-[#FDFBF7]" />
+              <div className="feature-item p-6 bg-white border border-gray-200 rounded-[1.8rem] space-y-3 shadow-xs hover:border-black/45 transition-colors duration-300">
+                <div className="w-8 h-8 rounded-lg bg-black flex items-center justify-center">
+                  <SolidShield className="h-4 w-4 text-white" />
                 </div>
                 <h5 className="font-semibold text-[#1A1A1A] text-sm">Privacy-First Data</h5>
                 <p className="text-xs text-[#71797E] font-light leading-relaxed">
@@ -610,9 +612,9 @@ export const Landing: React.FC = () => {
               </div>
 
               {/* Feature 2 */}
-              <div className="feature-item p-6 bg-[#FFFDF9] border border-[#EFECE6] rounded-[1.8rem] space-y-3 shadow-xs hover:border-[#D4AF37]/40 transition-colors duration-300">
-                <div className="w-8 h-8 rounded-lg bg-[#1A1A1A] flex items-center justify-center">
-                  <SolidLayers className="h-4 w-4 text-[#FDFBF7]" />
+              <div className="feature-item p-6 bg-white border border-gray-200 rounded-[1.8rem] space-y-3 shadow-xs hover:border-black/45 transition-colors duration-300">
+                <div className="w-8 h-8 rounded-lg bg-black flex items-center justify-center">
+                  <SolidLayers className="h-4 w-4 text-white" />
                 </div>
                 <h5 className="font-semibold text-[#1A1A1A] text-sm">Chronological Timelines</h5>
                 <p className="text-xs text-[#71797E] font-light leading-relaxed">
@@ -621,9 +623,9 @@ export const Landing: React.FC = () => {
               </div>
 
               {/* Feature 3 */}
-              <div className="feature-item p-6 bg-[#FFFDF9] border border-[#EFECE6] rounded-[1.8rem] space-y-3 shadow-xs hover:border-[#D4AF37]/40 transition-colors duration-300">
-                <div className="w-8 h-8 rounded-lg bg-[#1A1A1A] flex items-center justify-center">
-                  <SolidScale className="h-4 w-4 text-[#FDFBF7]" />
+              <div className="feature-item p-6 bg-white border border-gray-200 rounded-[1.8rem] space-y-3 shadow-xs hover:border-black/45 transition-colors duration-300">
+                <div className="w-8 h-8 rounded-lg bg-black flex items-center justify-center">
+                  <SolidScale className="h-4 w-4 text-white" />
                 </div>
                 <h5 className="font-semibold text-[#1A1A1A] text-sm">Unit Normalization</h5>
                 <p className="text-xs text-[#71797E] font-light leading-relaxed">
@@ -632,9 +634,9 @@ export const Landing: React.FC = () => {
               </div>
 
               {/* Feature 4 */}
-              <div className="feature-item p-6 bg-[#FFFDF9] border border-[#EFECE6] rounded-[1.8rem] space-y-3 shadow-xs hover:border-[#D4AF37]/40 transition-colors duration-300">
-                <div className="w-8 h-8 rounded-lg bg-[#1A1A1A] flex items-center justify-center">
-                  <SolidActivity className="h-4 w-4 text-[#FDFBF7]" />
+              <div className="feature-item p-6 bg-white border border-gray-200 rounded-[1.8rem] space-y-3 shadow-xs hover:border-black/45 transition-colors duration-300">
+                <div className="w-8 h-8 rounded-lg bg-black flex items-center justify-center">
+                  <SolidActivity className="h-4 w-4 text-white" />
                 </div>
                 <h5 className="font-semibold text-[#1A1A1A] text-sm">Reference Range Matching</h5>
                 <p className="text-xs text-[#71797E] font-light leading-relaxed">
@@ -643,9 +645,9 @@ export const Landing: React.FC = () => {
               </div>
 
               {/* Feature 5 */}
-              <div className="feature-item p-6 bg-[#FFFDF9] border border-[#EFECE6] rounded-[1.8rem] space-y-3 shadow-xs hover:border-[#D4AF37]/40 transition-colors duration-300">
-                <div className="w-8 h-8 rounded-lg bg-[#1A1A1A] flex items-center justify-center">
-                  <SolidSparkle className="h-4 w-4 text-[#FDFBF7]" />
+              <div className="feature-item p-6 bg-white border border-gray-200 rounded-[1.8rem] space-y-3 shadow-xs hover:border-black/45 transition-colors duration-300">
+                <div className="w-8 h-8 rounded-lg bg-black flex items-center justify-center">
+                  <SolidSparkle className="h-4 w-4 text-white" />
                 </div>
                 <h5 className="font-semibold text-[#1A1A1A] text-sm">Empathetic AI RAG</h5>
                 <p className="text-xs text-[#71797E] font-light leading-relaxed">
@@ -654,9 +656,9 @@ export const Landing: React.FC = () => {
               </div>
 
               {/* Feature 6 */}
-              <div className="feature-item p-6 bg-[#FFFDF9] border border-[#EFECE6] rounded-[1.8rem] space-y-3 shadow-xs hover:border-[#D4AF37]/40 transition-colors duration-300">
-                <div className="w-8 h-8 rounded-lg bg-[#1A1A1A] flex items-center justify-center">
-                  <SolidHeartPulse className="h-4 w-4 text-[#FDFBF7]" />
+              <div className="feature-item p-6 bg-white border border-gray-200 rounded-[1.8rem] space-y-3 shadow-xs hover:border-black/45 transition-colors duration-300">
+                <div className="w-8 h-8 rounded-lg bg-black flex items-center justify-center">
+                  <SolidHeartPulse className="h-4 w-4 text-white" />
                 </div>
                 <h5 className="font-semibold text-[#1A1A1A] text-sm">Health Index Scoring</h5>
                 <p className="text-xs text-[#71797E] font-light leading-relaxed">
@@ -674,7 +676,7 @@ export const Landing: React.FC = () => {
           className="w-full max-w-[800px] mx-auto px-6 py-16 md:py-24"
         >
           <div className="text-center mb-12">
-            <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#D4AF37] font-mono block mb-3">FAQ</span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-black font-mono block mb-3">FAQ</span>
             <h2 className="text-3xl font-heading font-light text-[#1A1A1A]">
               Frequently Asked Questions
             </h2>
@@ -686,21 +688,21 @@ export const Landing: React.FC = () => {
               return (
                 <div 
                   key={index} 
-                  className="border border-[#EFECE6] bg-[#FFFDF9] rounded-2xl overflow-hidden transition-all duration-300"
+                  className="border border-gray-200 bg-white rounded-2xl overflow-hidden transition-all duration-300"
                 >
                   <button 
                     onClick={() => toggleFaq(index)}
-                    className="w-full px-6 py-5 text-left flex justify-between items-center gap-4 hover:bg-[#FAF7F1]/40 transition-colors"
+                    className="w-full px-6 py-5 text-left flex justify-between items-center gap-4 hover:bg-gray-50/40 transition-colors"
                   >
                     <span className="font-medium text-sm md:text-base text-[#1A1A1A]">{faq.question}</span>
-                    <span className="text-[#D4AF37] shrink-0">
+                    <span className="text-black shrink-0">
                       {isOpen ? <SolidMinus className="h-3.5 w-3.5" /> : <SolidPlus className="h-3.5 w-3.5" />}
                     </span>
                   </button>
                   
                   <div 
                     className={`transition-all duration-300 ease-in-out overflow-hidden ${
-                      isOpen ? "max-h-40 border-t border-[#EFECE6]" : "max-h-0"
+                      isOpen ? "max-h-40 border-t border-gray-200" : "max-h-0"
                     }`}
                   >
                     <div className="px-6 py-5 text-xs md:text-sm text-[#71797E] font-light leading-relaxed">
@@ -716,7 +718,7 @@ export const Landing: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="w-full max-w-[1300px] mx-auto px-6 py-8 mt-4 border-t border-[#EFECE6] flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#71797E] z-10 relative">
+      <footer className="w-full max-w-[1300px] mx-auto px-6 py-8 mt-4 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#71797E] z-10 relative">
         <span>© 2026 HealthLens. All rights reserved.</span>
         <span className="italic font-light text-center sm:text-right">
           Educational platform only. Not intended for professional medical diagnosis or clinical treatment.

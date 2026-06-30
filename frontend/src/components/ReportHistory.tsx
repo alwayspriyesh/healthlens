@@ -309,7 +309,7 @@ export const ReportHistory: React.FC<ReportHistoryProps> = ({ onAskMore }) => {
                         <div className="overflow-hidden bg-transparent">
                           <div className="overflow-x-auto">
                             <table className="min-w-full divide-y divide-gold-border text-left text-xs">
-                              <thead className="bg-[#FAF9F6] text-[10px] font-bold text-gray-500 uppercase tracking-wider">
+                              <thead className="bg-[#F9F9F9] text-[10px] font-bold text-gray-500 uppercase tracking-wider">
                                 <tr>
                                   <th className="px-6 py-3.5">Biomarker</th>
                                   <th className="px-6 py-3.5">Value</th>

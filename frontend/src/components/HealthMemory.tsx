@@ -271,7 +271,7 @@ export const HealthMemory: React.FC = () => {
       </div>
 
       {isAdding && (
-        <form onSubmit={handleAddSubmit} className="bg-[#FAF9F6]/50 border border-gold-border p-5 rounded-2xl space-y-4 fade-in">
+        <form onSubmit={handleAddSubmit} className="bg-[#F9F9F9]/50 border border-gold-border p-5 rounded-2xl space-y-4 fade-in">
           <h3 className="text-xs font-bold uppercase tracking-wider text-clinical-slate border-b border-gold-border/60 pb-2">
             Record New Health Reading
           </h3>
@@ -433,10 +433,10 @@ export const HealthMemory: React.FC = () => {
 
                 {/* Group Historical Records Table */}
                 {isExpanded && (
-                  <div className="mt-2 ml-10 border border-gold-border/60 rounded-xl overflow-hidden shadow-xs bg-[#FAF9F6]/10">
+                  <div className="mt-2 ml-10 border border-gold-border/60 rounded-xl overflow-hidden shadow-xs bg-[#F9F9F9]/10">
                     <div className="overflow-x-auto">
                       <table className="min-w-full divide-y divide-gold-border text-left text-xs">
-                        <thead className="bg-[#FAF9F6]/50 text-[9px] font-bold text-gray-400 uppercase tracking-wider">
+                        <thead className="bg-[#F9F9F9]/50 text-[9px] font-bold text-gray-400 uppercase tracking-wider">
                           <tr>
                             <th className="px-6 py-2.5">Value</th>
                             <th className="px-6 py-2.5">Unit</th>

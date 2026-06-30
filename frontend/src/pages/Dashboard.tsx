@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useAuth } from "../hooks/useAuth";
+import brandIcon from "../assets/icon.png";
 import { 
   LayoutDashboard, 
   LineChart, 
@@ -112,10 +113,7 @@ export const Dashboard: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-clinical-slate font-sans flex relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[24rem] bg-[radial-gradient(circle_at_top,rgba(212,175,55,0.12),transparent_52%)]" />
-      <div className="pointer-events-none absolute right-0 top-24 h-72 w-72 rounded-full bg-white/50 blur-3xl" />
-
+    <div className="min-h-screen bg-white text-clinical-slate font-sans flex relative overflow-hidden">
       {/* Global Grain SVG Noise Layer */}
       <svg className="pointer-events-none fixed inset-0 z-50 h-full w-full opacity-[0.015]" xmlns="http://www.w3.org/2000/svg">
         <filter id="noiseFilter">
@@ -138,8 +136,8 @@ export const Dashboard: React.FC = () => {
                 className="flex items-center gap-3 text-gold-leaf text-lg font-bold tracking-tight font-heading cursor-pointer active:scale-[0.98]"
                 onClick={() => setActiveTab("chat")}
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-gold-border shadow-sm">
-                  <HeartPulse className="h-4.5 w-4.5 text-gold-leaf animate-pulse" />
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-gold-border shadow-sm overflow-hidden">
+                  <img src={brandIcon} className="h-6 w-6 object-contain" alt="Logo" />
                 </div>
                 <div className="flex flex-col leading-none">
                   <span className="text-sm font-bold">HealthLens</span>
@@ -148,11 +146,11 @@ export const Dashboard: React.FC = () => {
               </div>
             ) : (
               <div 
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-gold-border shadow-sm cursor-pointer active:scale-[0.98]"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-gold-border shadow-sm overflow-hidden cursor-pointer active:scale-[0.98]"
                 onClick={() => setActiveTab("chat")}
                 title="HealthLens"
               >
-                <HeartPulse className="h-4.5 w-4.5 text-gold-leaf animate-pulse" />
+                <img src={brandIcon} className="h-6 w-6 object-contain" alt="Logo" />
               </div>
             )}
 
@@ -195,7 +193,7 @@ export const Dashboard: React.FC = () => {
         </div>
 
         {/* Sidebar Footer (User & Logout) */}
-        <div className="p-4 border-t border-gold-border/60 bg-[#FAF9F6]/40 shrink-0">
+        <div className="p-4 border-t border-gold-border/60 bg-[#F9F9F9] shrink-0">
           {/* Expand Button when collapsed */}
           {!sidebarExpanded && (
             <div className="flex justify-center mb-4">
@@ -265,7 +263,7 @@ export const Dashboard: React.FC = () => {
             className="flex items-center gap-2 text-gold-leaf text-md font-bold tracking-tight font-heading cursor-pointer active:scale-[0.98] absolute left-1/2 -translate-x-1/2"
             onClick={() => setActiveTab("chat")}
           >
-            <HeartPulse className="h-5 w-5 text-gold-leaf animate-pulse" />
+            <img src={brandIcon} className="h-5.5 w-5.5 object-contain" alt="Logo" />
             <span className="text-sm font-bold">HealthLens</span>
           </div>
 
@@ -288,7 +286,7 @@ export const Dashboard: React.FC = () => {
                 {/* Header with Close button */}
                 <div className="flex items-center justify-between pb-4 border-b border-gold-border/60">
                   <div className="flex items-center gap-3 text-gold-leaf text-lg font-bold tracking-tight font-heading">
-                    <HeartPulse className="h-5 w-5 text-gold-leaf animate-pulse" />
+                    <img src={brandIcon} className="h-6 w-6 object-contain" alt="Logo" />
                     <span>HealthLens</span>
                   </div>
                   <button 

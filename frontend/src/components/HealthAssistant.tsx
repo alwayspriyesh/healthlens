@@ -18,6 +18,7 @@ import {
 import { useAuth } from "../hooks/useAuth";
 import { useBiomarkers } from "../hooks/useBiomarkers";
 import { ReportUploader } from "./ReportUploader";
+import brandIcon from "../assets/icon.png";
 
 interface HealthAssistantProps {
   preloadedPrompt: string | null;
@@ -274,10 +275,10 @@ export const HealthAssistant: React.FC<HealthAssistantProps> = ({
               padding: 40px;
               max-width: 800px;
               margin: 0 auto;
-              background-color: #FAF9F6;
+              background-color: #FFFFFF;
             }
             .header {
-              border-bottom: 2px solid #D4AF37;
+              border-bottom: 2px solid #000000;
               padding-bottom: 20px;
               margin-bottom: 30px;
             }
@@ -426,10 +427,10 @@ export const HealthAssistant: React.FC<HealthAssistantProps> = ({
               padding: 30px;
               max-width: 800px;
               margin: 0 auto;
-              background-color: #FAF9F6;
+              background-color: #FFFFFF;
             }
             .header {
-              border-bottom: 3px double #D4AF37;
+              border-bottom: 3px double #000000;
               padding-bottom: 12px;
               margin-bottom: 24px;
             }
@@ -641,7 +642,7 @@ export const HealthAssistant: React.FC<HealthAssistantProps> = ({
   return (
     <div className="flex flex-col lg:flex-row items-stretch h-full w-full bg-white fade-in">
       {/* Session Navigation panel - 25% width on desktop, hidden on mobile */}
-      <aside className="hidden lg:flex lg:w-64 border-r border-gold-border/60 bg-[#FAF9F6]/40 p-4 flex flex-col justify-between shrink-0 h-full overflow-hidden">
+      <aside className="hidden lg:flex lg:w-64 border-r border-gold-border/60 bg-[#F9F9F9] p-4 flex flex-col justify-between shrink-0 h-full overflow-hidden">
         <div className="space-y-4 overflow-hidden flex flex-col flex-grow">
           <button
             onClick={handleCreateSession}
@@ -743,7 +744,7 @@ export const HealthAssistant: React.FC<HealthAssistantProps> = ({
         </div>
 
         {/* Chat Messages Log / Welcome Screen */}
-        <div className="flex-1 overflow-y-auto pt-6 pb-24 px-6 space-y-6 bg-[#FAF9F6]/30">
+        <div className="flex-1 overflow-y-auto pt-6 pb-24 px-6 space-y-6 bg-[#FFFFFF]">
           {activeSessionId && messagesLoading ? (
             <div className="flex flex-col justify-center items-center py-20">
               <Loader2 className="h-6 w-6 text-gold-leaf animate-spin mb-2" />
@@ -767,12 +768,16 @@ export const HealthAssistant: React.FC<HealthAssistantProps> = ({
                   }`}
                 >
                   {/* Avatar */}
-                  <div className={`h-8 w-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold border ${
+                  <div className={`h-8 w-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold border overflow-hidden ${
                     isUser 
                       ? "bg-[#F5F3EF] border-gray-200 text-clinical-slate shadow-xs" 
                       : "bg-white border-gold-border text-gold-leaf shadow-xs"
                   }`}>
-                    {isUser ? <UserIcon className="h-3.5 w-3.5 text-gray-500" /> : <HeartPulse className="h-3.5 w-3.5 text-gold-leaf" />}
+                    {isUser ? (
+                      <UserIcon className="h-3.5 w-3.5 text-gray-500" />
+                    ) : (
+                      <img src={brandIcon} className="h-5.5 w-5.5 object-contain" alt="AI" />
+                    )}
                   </div>
 
                   {/* Content Block */}

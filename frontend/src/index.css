@@ -3,38 +3,38 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors - Premium cinematic cream & charcoal theme */
-  --color-gold-leaf: #D4AF37;
-  --color-gold-muted: #B8962D;
-  --color-gold-light: #FDFBF7;
-  --color-gold-border: #EFECE6;
-  --color-stone-ink: #1A1A1A;
-  --color-stone-soft: #71797E;
-  --color-stone-fog: #F5F3EF;
-  --color-stone-paper: #FFFDF9;
-  --color-stone-rose: #E9E1D2;
+  /* Colors - Premium cinematic black & white theme */
+  --color-gold-leaf: #000000;
+  --color-gold-muted: #222222;
+  --color-gold-light: #FFFFFF;
+  --color-gold-border: #E5E5E5;
+  --color-stone-ink: #000000;
+  --color-stone-soft: #666666;
+  --color-stone-fog: #F5F5F5;
+  --color-stone-paper: #FFFFFF;
+  --color-stone-rose: #E5E5E5;
 
   /* Theme color mapping aliases */
-  --color-clinical-slate: #2E2E2E;
-  --color-clinical-sage: #8C8C8C;
-  --color-clinical-alabaster: #FDFBF7;
-  --color-clinical-blue-light: #FFFDFB;
-  --color-clinical-blue: #1A1A1A;
+  --color-clinical-slate: #111111;
+  --color-clinical-sage: #777777;
+  --color-clinical-alabaster: #FFFFFF;
+  --color-clinical-blue-light: #F9F9F9;
+  --color-clinical-blue: #000000;
   --color-clinical-blue-dark: #000000;
-  --color-clinical-green-light: rgba(212, 175, 55, 0.05);
-  --color-clinical-green: #D4AF37;
-  --color-clinical-green-dark: #8C6D1F;
+  --color-clinical-green-light: rgba(0, 0, 0, 0.02);
+  --color-clinical-green: #000000;
+  --color-clinical-green-dark: #222222;
 
   /* Fonts */
-  --font-heading: "Playfair Display", serif;
-  --font-serif: "Playfair Display", serif;
-  --font-mono: "JetBrains Mono", monospace;
-  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-heading: "Outfit", sans-serif;
+  --font-serif: "Newsreader", serif;
+  --font-mono: "Geist Mono", monospace;
+  --font-sans: "Inter", sans-serif;
 }
 
 /* Custom styles */
 body {
-  @apply bg-[#FDFBF7] text-[#1A1A1A] font-sans antialiased overflow-x-hidden;
+  @apply bg-[#FFFFFF] text-[#000000] font-sans antialiased overflow-x-hidden;
   min-height: 100vh;
 }
 
@@ -51,11 +51,11 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(74, 85, 104, 0.2);
+  background: rgba(0, 0, 0, 0.1);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(74, 85, 104, 0.4);
+  background: rgba(0, 0, 0, 0.2);
 }
 
 /* Micro-animations */
@@ -68,21 +68,20 @@ body {
 }
 
 .panel-card {
-  background: rgba(255, 253, 249, 0.86);
-  border: 1px solid rgba(233, 225, 210, 0.9);
-  box-shadow: 0 20px 60px rgba(94, 78, 42, 0.08);
+  background: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
   backdrop-filter: blur(18px);
 }
 
 .panel-muted {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(250, 247, 241, 0.92) 100%);
-  border: 1px solid rgba(239, 236, 230, 0.95);
+  background: #F9F9F9;
+  border: 1px solid #E5E5E5;
 }
 
 .glass-topbar {
-  background: rgba(255, 252, 246, 0.84);
-  border-bottom: 1px solid rgba(233, 225, 210, 0.92);
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid #E5E5E5;
   backdrop-filter: blur(20px);
 }
 
@@ -95,15 +94,15 @@ body {
 }
 
 .pill-tab-active {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.08));
-  color: #8c6d1f;
-  border: 1px solid rgba(212, 175, 55, 0.24);
-  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.12);
+  background: #000000;
+  color: #FFFFFF;
+  border: 1px solid #000000;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
 .pill-tab-idle {
-  @apply text-clinical-slate hover:text-[#8C6D1F];
-  background: rgba(255, 255, 255, 0.44);
+  @apply text-clinical-slate hover:text-black;
+  background: transparent;
   border: 1px solid transparent;
 }
 
