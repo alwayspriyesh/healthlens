@@ -117,9 +117,9 @@ export const BiomarkerTrends: React.FC = () => {
   return (
     <div className="space-y-6 fade-in">
       {/* Top Filter Selection Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-gold-border shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-gold-border/60">
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400">Select Health Metric</h3>
+          <h3 className="text-[10px] font-mono uppercase tracking-wider text-gray-400">Select Health Metric</h3>
           <p className="text-xs text-gray-500 mt-1">Plot historical measurements and track changes over time</p>
         </div>
         <select
@@ -137,9 +137,9 @@ export const BiomarkerTrends: React.FC = () => {
 
       {/* Main Trend Card */}
       {selectedBiomarker && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Chart Frame - 8 cols */}
-          <div className="lg:col-span-8 bg-white p-6 rounded-3xl border border-gold-border shadow-md space-y-4 min-w-0">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Chart Frame - 9 cols */}
+          <div className="lg:col-span-9 bg-white p-6 rounded-3xl border border-gold-border shadow-sm space-y-4 min-w-0">
             <div className="flex items-center justify-between border-b border-gold-border pb-4">
               <div>
                 <h2 className="text-lg font-heading font-bold text-clinical-slate">{selectedBiomarker} Timeline</h2>
@@ -149,8 +149,8 @@ export const BiomarkerTrends: React.FC = () => {
               {/* Latest Value badge */}
               {activeBiomarker && (
                 <div className="text-right">
-                  <p className="text-2xl font-bold font-mono text-gold-leaf">{activeBiomarker.value}</p>
-                  <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">{activeBiomarker.unit} (Latest)</p>
+                   <p className="text-2xl font-bold font-mono text-gold-leaf">{activeBiomarker.value}</p>
+                   <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">{activeBiomarker.unit} (Latest)</p>
                 </div>
               )}
             </div>
@@ -220,19 +220,19 @@ export const BiomarkerTrends: React.FC = () => {
             )}
           </div>
 
-          {/* Quick Metrics Insights - 4 cols */}
-          <div className="lg:col-span-4 space-y-6">
+          {/* Quick Metrics Insights - 3 cols, borderless and clean */}
+          <div className="lg:col-span-3 space-y-6 pl-2">
             {/* Trend Summary Widget */}
             {trend && (
-              <div className="bg-white p-6 rounded-3xl border border-gold-border shadow-md space-y-4">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500">Trend Direction</h4>
+              <div className="space-y-2">
+                <h4 className="text-[10px] font-mono uppercase tracking-wider text-gray-400">Trend Direction</h4>
                 <div className="flex items-center gap-3.5">
-                  <div className={`p-3 rounded-2xl ${trend.color} shrink-0`}>
-                    {TrendIcon && <TrendIcon className="h-5.5 w-5.5" />}
+                  <div className={`p-2.5 rounded-xl ${trend.color} shrink-0`}>
+                    {TrendIcon && <TrendIcon className="h-5 w-5" />}
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-clinical-slate">{trend.label}</p>
-                    <p className="text-xs text-gray-400 mt-1 font-mono">Calculated over {history?.length} readings</p>
+                    <p className="text-xs font-bold text-clinical-slate">{trend.label}</p>
+                    <p className="text-[9px] text-gray-400 mt-0.5 font-mono">Over {history?.length} readings</p>
                   </div>
                 </div>
               </div>
@@ -240,12 +240,12 @@ export const BiomarkerTrends: React.FC = () => {
 
             {/* Quick Context Card */}
             {activeBiomarker && (
-              <div className="bg-white p-6 rounded-3xl border border-gold-border shadow-md space-y-4">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500">Reference Health Info</h4>
-                <div className="space-y-3.5">
-                  <div className="flex items-center justify-between border-b border-gold-border pb-2.5">
-                    <span className="text-xs text-gray-400">Latest Status</span>
-                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold capitalize ${
+              <div className="space-y-3 pt-4 border-t border-gold-border/60">
+                <h4 className="text-[10px] font-mono uppercase tracking-wider text-gray-400">Reference Info</h4>
+                <div className="space-y-2 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-400">Status</span>
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-semibold capitalize ${
                       activeBiomarker.status === "normal"
                         ? "bg-emerald-50 text-emerald-700 border border-emerald-150"
                         : activeBiomarker.status === "high"
@@ -255,25 +255,25 @@ export const BiomarkerTrends: React.FC = () => {
                       {activeBiomarker.status}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-gold-border pb-2.5">
-                    <span className="text-xs text-gray-400">Reference Range</span>
-                    <span className="text-xs font-mono font-semibold text-clinical-slate">{activeBiomarker.reference_range || "N/A"}</span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-400">Range</span>
+                    <span className="font-mono font-bold text-clinical-slate">{activeBiomarker.reference_range || "N/A"}</span>
                   </div>
-                  <div className="flex items-center justify-between pb-1">
-                    <span className="text-xs text-gray-400">Last Recorded</span>
-                    <span className="text-xs font-mono text-clinical-slate font-semibold">{activeBiomarker.recorded_at}</span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-400">Recorded</span>
+                    <span className="font-mono text-clinical-slate">{activeBiomarker.recorded_at}</span>
                   </div>
                 </div>
               </div>
             )}
 
             {/* Educational alert box */}
-            <div className="bg-gold-leaf/5 border border-gold-leaf/10 p-5 rounded-3xl text-xs text-gray-400 space-y-2">
+            <div className="border-l-2 border-gold-leaf/60 pl-4 space-y-2 pt-1">
               <div className="font-semibold text-gold-leaf flex items-center gap-1.5 font-heading text-xs">
                 <Activity className="h-4 w-4" />
                 About Shaded Area
               </div>
-              <p className="leading-relaxed text-gray-400">
+              <p className="leading-relaxed text-[11px] text-gray-500">
                 The gold shaded region in the graph represents the standard normal bounds for this metric. Values outside this area will trigger status warning highlights.
               </p>
             </div>

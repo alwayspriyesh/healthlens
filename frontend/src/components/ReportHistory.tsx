@@ -285,28 +285,28 @@ export const ReportHistory: React.FC<ReportHistoryProps> = ({ onAskMore }) => {
                     )}
 
                     {/* Disclaimer box */}
-                    <div className="bg-gold-leaf/5 border border-gold-leaf/25 p-4 rounded-xl flex items-start gap-3">
-                      <AlertTriangle className="h-5 w-5 text-gold-leaf shrink-0 mt-0.5" />
-                      <div className="text-[11px] text-clinical-blue-dark leading-relaxed">
-                        <span className="font-bold block mb-0.5 text-gold-leaf">Educational Insight Disclaimer</span>
+                    <div className="border-l-2 border-gold-leaf/60 pl-4 flex items-start gap-3 my-4">
+                      <AlertTriangle className="h-4 w-4 text-gold-leaf shrink-0 mt-0.5" />
+                      <div className="text-[11px] text-gray-505 leading-relaxed">
+                        <span className="font-bold text-clinical-slate mr-1.5">Educational Insight Disclaimer:</span>
                         This is educational information and not a medical diagnosis. Please consult with a physician to evaluate these laboratory numbers.
                       </div>
                     </div>
 
                     {/* AI Summary */}
                     <div className="space-y-2">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400">Clinical Overview</h4>
-                      <p className="text-xs leading-relaxed text-clinical-slate bg-gold-light/40 p-5 rounded-2xl border border-gold-border">
+                      <h4 className="text-[10px] font-mono uppercase tracking-wider text-gray-400">Clinical Overview</h4>
+                      <p className="text-[13px] leading-relaxed text-clinical-slate font-medium pl-1">
                         {reportDetails.summary || "No summary available."}
                       </p>
                     </div>
 
                     {/* Extracted Biomarkers Table */}
                     <div className="space-y-3">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400">Cataloged Biomarkers</h4>
+                      <h4 className="text-[10px] font-mono uppercase tracking-wider text-gray-400 font-bold px-1">Cataloged Biomarkers</h4>
                       
                       {reportDetails.biomarkers && reportDetails.biomarkers.length > 0 ? (
-                        <div className="border border-gold-border rounded-2xl overflow-hidden shadow-xs bg-white">
+                        <div className="overflow-hidden bg-transparent">
                           <div className="overflow-x-auto">
                             <table className="min-w-full divide-y divide-gold-border text-left text-xs">
                               <thead className="bg-[#FAF9F6] text-[10px] font-bold text-gray-500 uppercase tracking-wider">
@@ -366,8 +366,8 @@ export const ReportHistory: React.FC<ReportHistoryProps> = ({ onAskMore }) => {
                     {/* AI Detailed Explanation */}
                     {reportDetails.explanation && (
                       <div className="space-y-2 border-t border-gray-100 pt-6">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500">Detailed Plain-English Insight</h4>
-                        <div className="text-xs leading-relaxed text-clinical-slate bg-[#FAF9F6]/50 p-6 rounded-2xl border border-gray-150">
+                        <h4 className="text-[10px] font-mono uppercase tracking-wider text-gray-400">Detailed Plain-English Insight</h4>
+                        <div className="text-[13px] leading-relaxed text-clinical-slate pl-1">
                           <MarkdownRenderer content={reportDetails.explanation} />
                         </div>
                       </div>

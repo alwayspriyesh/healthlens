@@ -237,18 +237,18 @@ export const HealthMemory: React.FC = () => {
       </div>
 
       {/* Database Warning Banner */}
-      <div className="bg-amber-50 border border-amber-200 p-4 rounded-xl flex items-start gap-3">
-        <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
-        <div className="text-[11px] text-amber-800 leading-relaxed">
-          <span className="font-bold block mb-0.5">Database Memory Warning</span>
+      <div className="border-l-2 border-amber-500/80 pl-4 flex items-start gap-3 my-4">
+        <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+        <div className="text-[11px] text-gray-500 leading-relaxed">
+          <span className="font-bold text-clinical-slate mr-1.5">Database Memory Warning:</span>
           The records below represent your isolated clinical history. Updates will affect trend analyses and the chatbot coach. Only change records if they were extracted incorrectly from the scans.
         </div>
       </div>
 
       {/* Add Custom Record Panel Toggle */}
-      <div className="flex justify-between items-center bg-[#FAF9F6] p-3 rounded-xl border border-gold-border/60">
-        <span className="text-[11px] text-clinical-slate font-medium">
-          Do you want to log a metric manually? Add a new record here.
+      <div className="flex justify-between items-center py-2.5 border-b border-gold-border/60">
+        <span className="text-[11px] text-gray-500 font-medium">
+          Need to log a metric manually? Add a new record here.
         </span>
         {!isAdding ? (
           <button
@@ -381,7 +381,7 @@ export const HealthMemory: React.FC = () => {
       )}
 
       {sortedGroupNames.length > 0 ? (
-        <div className="space-y-4">
+        <div className="space-y-1">
           {sortedGroupNames.map((name) => {
             const groupRecords = groupedBiomarkers[name].sort(
               (a, b) => new Date(b.recorded_at).getTime() - new Date(a.recorded_at).getTime()
@@ -390,11 +390,11 @@ export const HealthMemory: React.FC = () => {
             const isExpanded = !!expandedGroups[name];
 
             return (
-              <div key={name} className="border border-gold-border rounded-2xl bg-white overflow-hidden shadow-xs hover:border-gold-leaf/40 transition-all duration-200">
+              <div key={name} className="border-b border-gold-border/60 last:border-b-0 py-2">
                 {/* Group Summary Header */}
                 <div
                   onClick={() => toggleGroup(name)}
-                  className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-[#FAF9F6]/30 hover:bg-[#FAF9F6]/80 transition-colors cursor-pointer gap-3"
+                  className="flex flex-col sm:flex-row items-start sm:items-center justify-between py-3 hover:bg-gold-light/20 rounded-xl px-2 transition-colors cursor-pointer gap-3"
                 >
                   <div className="flex items-center gap-3">
                     <div className="p-2 bg-gold-leaf/10 text-gold-leaf rounded-xl border border-gold-leaf/25">
@@ -433,7 +433,7 @@ export const HealthMemory: React.FC = () => {
 
                 {/* Group Historical Records Table */}
                 {isExpanded && (
-                  <div className="border-t border-gold-border bg-[#FAF9F6]/20">
+                  <div className="mt-2 ml-10 border border-gold-border/60 rounded-xl overflow-hidden shadow-xs bg-[#FAF9F6]/10">
                     <div className="overflow-x-auto">
                       <table className="min-w-full divide-y divide-gold-border text-left text-xs">
                         <thead className="bg-[#FAF9F6]/50 text-[9px] font-bold text-gray-400 uppercase tracking-wider">

@@ -83,7 +83,7 @@ export const ReportUploader: React.FC<ReportUploaderProps> = ({ onUploadSuccess 
       setTimeout(() => {
         onUploadSuccess();
         setSuccess(null);
-      }, 2000);
+      }, 600);
     } catch (err: any) {
       setError(err.message || "Failed to process and upload document.");
       console.error("Upload error details:", err);
@@ -93,15 +93,8 @@ export const ReportUploader: React.FC<ReportUploaderProps> = ({ onUploadSuccess 
   };
 
   return (
-    <div className="bg-white p-8 md:p-10 rounded-3xl border border-gold-border shadow-md fade-in max-w-2xl mx-auto">
-      <h2 className="text-2xl font-heading font-bold text-gray-900 mb-1">
-        Start Your Health Timeline
-      </h2>
-      <p className="text-xs text-gray-500 font-serif italic mb-8">
-        "Upload a clinical scan, lab report, or PDF to extract and catalog biomarkers."
-      </p>
-
-      <form onSubmit={handleUpload} className="space-y-6">
+    <div className="bg-white p-5 md:p-6 rounded-2.5xl border border-gold-border shadow-sm fade-in w-full">
+      <form onSubmit={handleUpload} className="space-y-4">
         {error && (
           <div className="p-4 bg-red-50 border border-red-200 text-red-700 text-xs rounded-2xl flex items-start gap-2.5">
             <AlertCircle className="h-5 w-5 shrink-0 mt-0.5 text-red-500" />
@@ -121,7 +114,7 @@ export const ReportUploader: React.FC<ReportUploaderProps> = ({ onUploadSuccess 
           onDragOver={handleDragOver}
           onDrop={handleDrop}
           onClick={triggerFileSelect}
-          className={`border-2 border-dashed rounded-2xl p-12 text-center transition-all duration-300 cursor-pointer ${
+          className={`border-2 border-dashed rounded-2xl p-8 text-center transition-all duration-300 cursor-pointer ${
             file
               ? "border-gold-leaf bg-gold-leaf/5 shadow-xs"
               : "border-gray-200 hover:border-gold-leaf bg-gold-light/40 hover:bg-white"

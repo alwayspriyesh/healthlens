@@ -12,19 +12,23 @@ import {
   BookOpen,
   Trash2,
   Sparkles,
-  ArrowRight
+  ArrowRight,
+  X
 } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
 import { useBiomarkers } from "../hooks/useBiomarkers";
+import { ReportUploader } from "./ReportUploader";
 
 interface HealthAssistantProps {
   preloadedPrompt: string | null;
   onClearPreload: () => void;
+  onNavigate: (tabId: string) => void;
 }
 
 export const HealthAssistant: React.FC<HealthAssistantProps> = ({ 
   preloadedPrompt, 
-  onClearPreload 
+  onClearPreload,
+  onNavigate
 }) => {
   const { useGetSessions, useGetMessages, useCreateSession, useSendMessage, useDeleteSession } = useChat();
   const { data: sessions, isLoading: sessionsLoading } = useGetSessions();
@@ -42,6 +46,7 @@ export const HealthAssistant: React.FC<HealthAssistantProps> = ({
   const [inputMessage, setInputMessage] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [expandedSources, setExpandedSources] = useState<Record<string, boolean>>({});
+  const [historyDrawerOpen, setHistoryDrawerOpen] = useState(false);
 
   // Auto-scroll to bottom of messages
   const scrollToBottom = () => {
@@ -108,14 +113,23 @@ export const HealthAssistant: React.FC<HealthAssistantProps> = ({
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!inputMessage.trim() || !activeSessionId) return;
+    if (!inputMessage.trim()) return;
 
     const messageContent = inputMessage;
     setInputMessage("");
 
     try {
+      let targetSessionId = activeSessionId;
+      
+      // If no session is active, create one first
+      if (!targetSessionId) {
+        const newSession = await createSessionMutation.mutateAsync("New Consultation");
+        targetSessionId = newSession.id;
+        setActiveSessionId(newSession.id);
+      }
+
       await sendMessageMutation.mutateAsync({
-        sessionId: activeSessionId,
+        sessionId: targetSessionId,
         content: messageContent
       });
     } catch (err) {
@@ -625,17 +639,17 @@ export const HealthAssistant: React.FC<HealthAssistantProps> = ({
   ];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch h-[78vh] fade-in">
-      {/* Session Navigation panel - 3 cols */}
-      <aside className="lg:col-span-3 bg-white rounded-3xl border border-gold-border shadow-md p-4 flex flex-col justify-between max-h-[78vh] overflow-hidden">
+    <div className="flex flex-col lg:flex-row items-stretch h-full w-full bg-white fade-in">
+      {/* Session Navigation panel - 25% width on desktop, hidden on mobile */}
+      <aside className="hidden lg:flex lg:w-64 border-r border-gold-border/60 bg-[#FAF9F6]/40 p-4 flex flex-col justify-between shrink-0 h-full overflow-hidden">
         <div className="space-y-4 overflow-hidden flex flex-col flex-grow">
           <button
             onClick={handleCreateSession}
             disabled={createSessionMutation.isPending}
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-gold-leaf hover:bg-gold-muted text-white rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm transition-all active:scale-[0.97] disabled:opacity-50 shrink-0"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 border border-gold-border hover:border-gold-leaf text-gold-leaf hover:bg-gold-leaf/5 bg-white rounded-xl text-xs font-bold uppercase tracking-wider shadow-xs transition-all active:scale-[0.97] disabled:opacity-50 shrink-0 cursor-pointer"
           >
             {createSessionMutation.isPending ? (
-              <Loader2 className="h-4 w-4 animate-spin text-white" />
+              <Loader2 className="h-4 w-4 animate-spin text-gold-leaf" />
             ) : (
               <Plus className="h-4 w-4" />
             )}
@@ -644,7 +658,7 @@ export const HealthAssistant: React.FC<HealthAssistantProps> = ({
           
           <div className="h-px bg-gray-150 shrink-0"></div>
           
-          <h3 className="text-[10px] font-bold uppercase tracking-wider text-gray-400 px-1 shrink-0">Conversations</h3>
+          <h3 className="text-[10px] font-bold uppercase tracking-wider text-gray-400 px-1 shrink-0 font-mono">Conversations</h3>
           
           <div className="flex-grow overflow-y-auto space-y-1.5 pr-1">
             {sessionsLoading ? (
@@ -655,21 +669,21 @@ export const HealthAssistant: React.FC<HealthAssistantProps> = ({
               sessions.map((session) => (
                 <div
                   key={session.id}
-                  className={`group flex items-center justify-between rounded-xl border transition-all ${
+                  className={`group flex items-center justify-between rounded-xl transition-all ${
                     activeSessionId === session.id
-                      ? "border-gold-leaf bg-gold-leaf/5 text-gold-leaf shadow-sm"
-                      : "border-transparent text-clinical-slate hover:bg-gold-leaf/5 hover:text-gold-leaf"
+                      ? "bg-gold-leaf/10 text-gold-leaf font-semibold"
+                      : "text-clinical-slate hover:bg-gray-100/80 hover:text-gold-leaf"
                   }`}
                 >
                   <button
                     onClick={() => setActiveSessionId(session.id)}
-                    className="flex-grow text-left px-3 py-2.5 text-xs font-semibold truncate"
+                    className="flex-grow text-left px-3 py-2.5 text-xs truncate cursor-pointer"
                   >
                     {session.title}
                   </button>
                   <button
                     onClick={(e) => handleDeleteSession(session.id, e)}
-                    className="p-2 mr-1 text-gray-400 hover:text-red-500 rounded-lg opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"
+                    className="p-2 mr-1 text-gray-400 hover:text-red-500 rounded-lg opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity cursor-pointer"
                     title="Delete Conversation"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -683,185 +697,268 @@ export const HealthAssistant: React.FC<HealthAssistantProps> = ({
         </div>
       </aside>
 
-      {/* Message Chat viewport - 9 cols */}
-      <main className="lg:col-span-9 bg-white rounded-3xl border border-gold-border shadow-md flex flex-col justify-between overflow-hidden max-h-[78vh]">
-        {activeSessionId ? (
-          <div className="flex flex-col h-full overflow-hidden justify-between">
-            {/* Session Header */}
-            <div className="px-6 py-4 border-b border-gray-150 flex items-center justify-between shrink-0 bg-white">
-              <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-clinical-slate">{sessions?.find(s => s.id === activeSessionId)?.title || "Consultation"}</h3>
-                <p className="text-[10px] text-gray-400 font-mono">Conversational health intelligence timeline</p>
-              </div>
-              {messages && messages.length > 0 && (
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={handleExportDoctorGuide}
-                    className="px-3.5 py-1.5 border border-gold-border hover:border-gold-leaf text-gold-leaf hover:bg-gold-leaf/5 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all active:scale-[0.97] cursor-pointer focus:outline-none"
-                  >
-                    Doctor Guide
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleExportPDF}
-                    className="px-3.5 py-1.5 border border-gold-border hover:border-gold-leaf text-gold-leaf hover:bg-gold-leaf/5 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all active:scale-[0.97] cursor-pointer focus:outline-none"
-                  >
-                    Export PDF
-                  </button>
-                </div>
-              )}
+      {/* Message Chat viewport - Remaining width */}
+      <main className="flex-1 bg-white flex flex-col justify-between overflow-hidden h-full relative">
+        {/* Session Header */}
+        <div className="px-6 py-4 border-b border-gold-border/60 flex items-center justify-between shrink-0 bg-white">
+          <div className="flex items-center gap-3">
+            {/* Mobile History Toggle button */}
+            <button
+              onClick={() => setHistoryDrawerOpen(true)}
+              className="lg:hidden p-1.5 hover:bg-gray-50 text-gray-400 hover:text-gold-leaf rounded-lg transition-colors cursor-pointer"
+              title="View Previous Consultations"
+            >
+              <MessageSquare className="h-4.5 w-4.5" />
+            </button>
+            
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-clinical-slate font-mono">
+                {activeSessionId 
+                  ? (sessions?.find(s => s.id === activeSessionId)?.title || "Consultation")
+                  : "New Consultation"
+                }
+              </h3>
+              <p className="text-[10px] text-gray-400 font-mono">Conversational health intelligence timeline</p>
             </div>
-            {/* Chat Messages Log */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-[#FAF9F6]/50">
-              {messagesLoading ? (
-                <div className="flex flex-col justify-center items-center py-20">
-                  <Loader2 className="h-6 w-6 text-gold-leaf animate-spin mb-2" />
-                  <p className="text-xs text-gray-400">Loading conversation history...</p>
-                </div>
-              ) : messages && messages.length > 0 ? (
-                messages.map((msg) => {
-                  const isUser = msg.sender === "user";
-                  // Extract disclaimer at the end
-                  const isDisclaimer = msg.content.includes("This is educational information");
-                  let cleanedContent = msg.content;
-                  if (isDisclaimer) {
-                    cleanedContent = msg.content.replace("This is educational information and not a medical diagnosis.", "").trim();
-                  }
+          </div>
 
-                  return (
-                    <div
-                      key={msg.id}
-                      className={`flex gap-3 max-w-[85%] ${
-                        isUser ? "ml-auto flex-row-reverse" : "mr-auto"
-                      }`}
-                    >
-                      {/* Avatar */}
-                      <div className={`h-8 w-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold border ${
-                        isUser 
-                          ? "bg-gold-leaf border-gold-leaf text-white" 
-                          : "bg-white border-gray-150 text-gold-leaf"
-                      }`}>
-                        {isUser ? <UserIcon className="h-3.5 w-3.5" /> : <HeartPulse className="h-3.5 w-3.5" />}
-                      </div>
+          {activeSessionId && messages && messages.length > 0 && (
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={handleExportDoctorGuide}
+                className="px-3.5 py-1.5 border border-gold-border hover:border-gold-leaf text-gold-leaf hover:bg-gold-leaf/5 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all active:scale-[0.97] cursor-pointer focus:outline-none"
+              >
+                Doctor Guide
+              </button>
+              <button
+                type="button"
+                onClick={handleExportPDF}
+                className="px-3.5 py-1.5 border border-gold-border hover:border-gold-leaf text-gold-leaf hover:bg-gold-leaf/5 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all active:scale-[0.97] cursor-pointer focus:outline-none"
+              >
+                Export PDF
+              </button>
+            </div>
+          )}
+        </div>
 
-                      {/* Content Block */}
-                      <div className={`p-4 rounded-2xl border ${
-                        isUser
-                          ? "bg-gold-leaf text-white border-gold-leaf shadow-sm rounded-tr-none font-semibold"
-                          : "bg-white border-gray-150 rounded-tl-none text-clinical-slate shadow-sm"
-                      }`}>
-                        <div className="text-xs leading-relaxed">
-                          {isUser ? (
-                            <p className="whitespace-pre-wrap">{cleanedContent}</p>
-                          ) : (
-                            <MarkdownRenderer content={cleanedContent} />
-                          )}
-                        </div>
-                        
-                        {/* Dimmed disclaimer at the bottom of the reply */}
-                        {!isUser && isDisclaimer && (
-                          <div className="mt-3 pt-2 border-t border-gray-100 text-[10px] text-gray-400 font-mono italic">
-                            This is educational information and not a medical diagnosis.
-                          </div>
-                        )}
+        {/* Chat Messages Log / Welcome Screen */}
+        <div className="flex-1 overflow-y-auto pt-6 pb-24 px-6 space-y-6 bg-[#FAF9F6]/30">
+          {activeSessionId && messagesLoading ? (
+            <div className="flex flex-col justify-center items-center py-20">
+              <Loader2 className="h-6 w-6 text-gold-leaf animate-spin mb-2" />
+              <p className="text-xs text-gray-400">Loading conversation history...</p>
+            </div>
+          ) : activeSessionId && messages && messages.length > 0 ? (
+            messages.map((msg) => {
+              const isUser = msg.sender === "user";
+              // Extract disclaimer at the end
+              const isDisclaimer = msg.content.includes("This is educational information");
+              let cleanedContent = msg.content;
+              if (isDisclaimer) {
+                cleanedContent = msg.content.replace("This is educational information and not a medical diagnosis.", "").trim();
+              }
 
-                        {/* Citation tag pill */}
-                        {!isUser && getSourceDetails(msg.sources, msg.id)}
-                      </div>
-                    </div>
-                  );
-                })
-              ) : (
-                /* ChatGPT-like welcome screen with prompt cards */
-                <div className="h-full flex flex-col justify-center max-w-2xl mx-auto py-10 space-y-8">
-                  <div className="text-center space-y-2">
-                    <div className="inline-flex p-3 bg-gold-leaf/10 text-gold-leaf rounded-3xl border border-gold-leaf/25 mb-2">
-                      <Sparkles className="h-6 w-6" />
-                    </div>
-                    <h2 className="text-2xl font-heading font-bold text-gray-900 tracking-tight">
-                      HealthLens AI Coach
-                    </h2>
-                    <p className="text-xs text-gray-500 font-serif italic max-w-md mx-auto">
-                      "I am your personalized health coach. Ask me to review trends, catalog symptoms, or help monitor your baseline wellness."
-                    </p>
+              return (
+                <div
+                  key={msg.id}
+                  className={`flex gap-4 max-w-[85%] ${
+                    isUser ? "ml-auto flex-row-reverse" : "mr-auto"
+                  }`}
+                >
+                  {/* Avatar */}
+                  <div className={`h-8 w-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold border ${
+                    isUser 
+                      ? "bg-[#F5F3EF] border-gray-200 text-clinical-slate shadow-xs" 
+                      : "bg-white border-gold-border text-gold-leaf shadow-xs"
+                  }`}>
+                    {isUser ? <UserIcon className="h-3.5 w-3.5 text-gray-500" /> : <HeartPulse className="h-3.5 w-3.5 text-gold-leaf" />}
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Content Block */}
+                  <div className={`text-sm leading-relaxed ${
+                    isUser
+                      ? "bg-[#F5F3EF] border border-transparent rounded-2xl rounded-tr-none px-4 py-3 text-clinical-slate font-medium shadow-xs"
+                      : "text-clinical-slate px-1 py-1"
+                  }`}>
+                    {isUser ? (
+                      <p className="whitespace-pre-wrap">{cleanedContent}</p>
+                    ) : (
+                      <MarkdownRenderer content={cleanedContent} />
+                    )}
+                    
+                    {/* Dimmed disclaimer at the bottom of the reply */}
+                    {!isUser && isDisclaimer && (
+                      <div className="mt-3 pt-2 border-t border-gray-100 text-[10px] text-gray-400 font-mono italic">
+                        This is educational information and not a medical diagnosis.
+                      </div>
+                    )}
+
+                    {/* Citation tag pill */}
+                    {!isUser && getSourceDetails(msg.sources, msg.id)}
+                  </div>
+                </div>
+              );
+            })
+          ) : (
+            /* ChatGPT-like welcome screen with integrated uploader */
+            <div className="h-full flex flex-col justify-center max-w-4xl mx-auto py-4 px-2 space-y-6 overflow-y-auto animate-fade-in">
+              <div className="text-center space-y-2 shrink-0">
+                <h2 className="text-3xl font-heading font-bold text-gray-900 tracking-tight">
+                  How can I help you today?
+                </h2>
+                <p className="text-[10px] text-gray-400 font-mono tracking-wider uppercase">
+                  HealthLens Personal Clinical Workspace
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start pt-2">
+                {/* Left: Suggestions (5 cols) */}
+                <div className="md:col-span-5 space-y-3">
+                  <h4 className="text-[9px] font-mono uppercase tracking-wider text-gray-400 font-bold px-1">Suggested Inquiries</h4>
+                  <div className="space-y-2">
                     {suggestions.map((sug, idx) => (
                       <button
                         key={idx}
                         onClick={() => handleSuggestionClick(sug.prompt)}
-                        className="text-left p-4 bg-white border border-[#EBEAE5] rounded-2xl shadow-xs hover:border-gold-leaf hover:bg-gold-leaf/5 transition-all group duration-200 font-sans cursor-pointer"
+                        className="w-full text-left p-3.5 bg-white border border-gold-border/60 hover:border-gold-leaf hover:bg-gold-leaf/5 rounded-xl shadow-xs transition-all group duration-200 font-sans cursor-pointer"
                       >
-                        <p className="text-xs font-bold text-gray-900 group-hover:text-gold-leaf transition-colors flex items-center justify-between">
+                        <p className="text-sm font-bold text-gray-900 group-hover:text-gold-leaf transition-colors flex items-center justify-between">
                           {sug.title}
-                          <ArrowRight className="h-3.5 w-3.5 text-gray-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                          <ArrowRight className="h-3 w-3 text-gray-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                         </p>
-                        <p className="text-[11px] text-gray-500 mt-1 leading-normal">
+                        <p className="text-[10.5px] text-gray-500 mt-1 leading-normal">
                           {sug.desc}
                         </p>
                       </button>
                     ))}
                   </div>
                 </div>
-              )}
 
-              {/* Message Generating Loader */}
-              {sendMessageMutation.isPending && (
-                <div className="flex gap-3 max-w-[85%] mr-auto fade-in">
-                  <div className="h-8 w-8 rounded-full bg-white border border-gray-150 text-gold-leaf flex items-center justify-center shrink-0">
-                    <Loader2 className="h-4 w-4 animate-spin text-gold-leaf" />
-                  </div>
-                  <div className="p-4 bg-white border border-gray-150 rounded-2xl rounded-tl-none shadow-sm text-clinical-slate flex items-center gap-2">
-                    <span className="text-xs text-gray-400 font-semibold animate-pulse">Retrieving RAG insights and reviewing timeline...</span>
-                  </div>
+                {/* Right: Uploader (7 cols) */}
+                <div className="md:col-span-7 space-y-3">
+                  <h4 className="text-[9px] font-mono uppercase tracking-wider text-gray-400 font-bold px-1">Upload Laboratory Report</h4>
+                  <ReportUploader onUploadSuccess={() => onNavigate("history")} />
                 </div>
-              )}
-              <div ref={messagesEndRef} />
+              </div>
             </div>
+          )}
 
-            {/* Input form */}
-            <div className="border-t border-gray-150 bg-white p-4 space-y-2">
-              <form onSubmit={handleSendMessage} className="flex items-center gap-3">
-                <input
-                  type="text"
-                  placeholder="Ask your health coach about report biomarkers, symptoms, or tracking goals..."
-                  value={inputMessage}
-                  onChange={(e) => setInputMessage(e.target.value)}
-                  disabled={sendMessageMutation.isPending}
-                  className="flex-grow px-4 py-3 border border-gray-200 rounded-xl text-xs focus:outline-none focus:ring-1 focus:ring-gold-leaf text-clinical-slate bg-white focus:border-gold-leaf font-medium"
-                />
-                <button
-                  type="submit"
-                  disabled={!inputMessage.trim() || sendMessageMutation.isPending}
-                  className="p-3 bg-gold-leaf hover:bg-gold-muted text-white rounded-xl shadow-sm transition-all active:scale-[0.97] disabled:opacity-40 cursor-pointer"
-                >
-                  <Send className="h-4 w-4" />
-                </button>
-              </form>
-              <p className="text-[9px] text-center text-gray-400 font-mono tracking-tight">
-                HealthLens AI provides educational information and not a medical diagnosis.
-              </p>
+          {/* Message Generating Loader */}
+          {activeSessionId && sendMessageMutation.isPending && (
+            <div className="flex gap-4 max-w-[85%] mr-auto fade-in">
+              <div className="h-8 w-8 rounded-full bg-white border border-gold-border text-gold-leaf flex items-center justify-center shrink-0">
+                <Loader2 className="h-4 w-4 animate-spin text-gold-leaf" />
+              </div>
+              <div className="p-1 py-1 text-clinical-slate flex items-center gap-2">
+                <span className="text-sm text-gray-400 font-semibold animate-pulse">Retrieving RAG insights and reviewing timeline...</span>
+              </div>
             </div>
-          </div>
-        ) : (
-          /* Empty Active Consultation State */
-          <div className="text-center py-24 px-8 flex flex-col justify-center items-center h-full max-w-md mx-auto">
-            <MessageSquare className="h-16 w-16 text-gray-300 mb-4" />
-            <h3 className="text-lg font-heading font-bold text-clinical-slate">Personalized AI Health Consultation</h3>
-            <p className="text-xs text-gray-400 mt-1.5 mb-6 leading-relaxed">
-              Create a new conversation session to begin charting goals, checking symptoms, or analyzing chronological blood panels.
-            </p>
+          )}
+          <div ref={messagesEndRef} />
+        </div>
+
+        {/* Input form */}
+        <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-white via-white/90 to-transparent pt-10 pb-6 px-4 z-10 pointer-events-none">
+          <form onSubmit={handleSendMessage} className="max-w-2xl mx-auto relative flex items-center pointer-events-auto">
+            <input
+              type="text"
+              placeholder="Ask your health coach about report biomarkers, symptoms, or tracking goals..."
+              value={inputMessage}
+              onChange={(e) => setInputMessage(e.target.value)}
+              disabled={activeSessionId ? sendMessageMutation.isPending : false}
+              className="w-full pl-4 pr-12 py-3.5 border border-gold-border bg-white rounded-2xl text-sm focus:outline-none focus:ring-1 focus:ring-gold-leaf text-clinical-slate focus:border-gold-leaf font-medium shadow-xs"
+            />
             <button
-              onClick={handleCreateSession}
-              className="px-5 py-2.5 bg-gold-leaf hover:bg-gold-muted text-white rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm transition-all active:scale-[0.97] cursor-pointer"
+              type="submit"
+              disabled={!inputMessage.trim() || (activeSessionId ? sendMessageMutation.isPending : false)}
+              className="absolute right-2 p-2 bg-gold-leaf hover:bg-gold-muted text-white rounded-xl transition-all active:scale-[0.95] disabled:opacity-30 disabled:hover:bg-gold-leaf cursor-pointer"
             >
-              Start Consultation
+              <Send className="h-3.5 w-3.5" />
             </button>
-          </div>
-        )}
+          </form>
+        </div>
       </main>
+
+      {/* MOBILE HISTORY DRAWER (Slides in from the right) */}
+      {historyDrawerOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex justify-end animate-fade-in">
+          {/* Backdrop */}
+          <div 
+            className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
+            onClick={() => setHistoryDrawerOpen(false)}
+          />
+          
+          {/* Drawer content */}
+          <aside className="relative w-72 max-w-xs bg-white h-full shadow-2xl p-4 flex flex-col justify-between z-10 animate-slide-in-right">
+            <div className="space-y-4 overflow-hidden flex flex-col flex-grow">
+              <div className="flex items-center justify-between pb-3 border-b border-gold-border/60">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-clinical-slate font-mono">Consultations</h3>
+                <button
+                  onClick={() => setHistoryDrawerOpen(false)}
+                  className="p-1 text-gray-400 hover:text-gold-leaf rounded-lg cursor-pointer"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <button
+                onClick={() => {
+                  handleCreateSession();
+                  setHistoryDrawerOpen(false);
+                }}
+                disabled={createSessionMutation.isPending}
+                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 border border-gold-border hover:border-gold-leaf text-gold-leaf hover:bg-gold-leaf/5 bg-white rounded-xl text-xs font-bold uppercase tracking-wider shadow-xs transition-all active:scale-[0.97] disabled:opacity-50 shrink-0 cursor-pointer"
+              >
+                {createSessionMutation.isPending ? (
+                  <Loader2 className="h-4 w-4 animate-spin text-gold-leaf" />
+                ) : (
+                  <Plus className="h-4 w-4" />
+                )}
+                New Consultation
+              </button>
+
+              <div className="flex-grow overflow-y-auto space-y-1.5 pr-1">
+                {sessionsLoading ? (
+                  <div className="flex justify-center py-6">
+                    <Loader2 className="h-5 w-5 animate-spin text-gold-leaf" />
+                  </div>
+                ) : sessions && sessions.length > 0 ? (
+                  sessions.map((session) => (
+                    <div
+                      key={session.id}
+                      className={`group flex items-center justify-between rounded-xl transition-all ${
+                        activeSessionId === session.id
+                          ? "bg-gold-leaf/10 text-gold-leaf font-semibold"
+                          : "text-clinical-slate hover:bg-gray-100/80 hover:text-gold-leaf"
+                      }`}
+                    >
+                      <button
+                        onClick={() => {
+                          setActiveSessionId(session.id);
+                          setHistoryDrawerOpen(false);
+                        }}
+                        className="flex-grow text-left px-3 py-2.5 text-xs truncate cursor-pointer"
+                      >
+                        {session.title}
+                      </button>
+                      <button
+                        onClick={(e) => handleDeleteSession(session.id, e)}
+                        className="p-2 mr-1 text-gray-400 hover:text-red-500 rounded-lg opacity-100 transition-opacity cursor-pointer"
+                        title="Delete Conversation"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-xs text-gray-400 text-center py-6 font-serif italic">No previous consults.</p>
+                )}
+              </div>
+            </div>
+          </aside>
+        </div>
+      )}
     </div>
   );
 };
